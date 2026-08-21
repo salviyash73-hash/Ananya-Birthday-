@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Ananya 🎂</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#ffd6e8,#dce7ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.card{
+    width:85%;
+    max-width:400px;
+    padding:30px 20px;
+    background:rgba(255,255,255,.75);
+    border-radius:30px;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+
+.cake{
+    font-size:70px;
+    animation:bounce 1.5s infinite;
+}
+
+h1{
+    color:#ff4f91;
+    font-size:36px;
+}
+
+.name{
+    color:#7b61ff;
+    font-size:28px;
+    font-weight:bold;
+}
+
+p{
+    color:#555;
+    font-size:17px;
+    line-height:1.6;
+}
+
+button{
+    padding:14px 25px;
+    border:0;
+    border-radius:30px;
+    background:#ff5c9a;
+    color:white;
+    font-size:17px;
+}
+
+#message{
+    display:none;
+}
+
+.heart{
+    position:absolute;
+    bottom:-50px;
+    animation:float 5s linear forwards;
+}
+
+@keyframes bounce{
+    50%{transform:translateY(-15px)}
+}
+
+@keyframes float{
+    to{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="cake">🎂</div>
+
+<h1>Happy Birthday! 🎉</h1>
+
+<div class="name">Ananya 💗</div>
+
+<p>
+Hey Ananya! 😄<br><br>
+
+We just became friends today,
+but I still wanted to wish you
+a very Happy Birthday! 🎂✨
+</p>
+
+<button onclick="surprise()">
+Click for a Surprise 🎁
+</button>
+
+<div id="message">
+<p>
+Hope your day is filled with lots of
+smiles, happiness and beautiful moments! 🌸✨
+<br><br>
+<b>Once again, Happy Birthday Ananya! 🥳💗</b>
+</p>
+</div>
+
+</div>
+
+<script>
+
+function surprise(){
+
+document.getElementById("message").style.display="block";
+
+let emojis=["💗","💕","✨","🌸","🎈","💖","⭐"];
+
+for(let i=0;i<35;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=
+emojis[Math.floor(Math.random()*emojis.length)];
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=
+(15+Math.random()*25)+"px";
+
+heart.style.animationDuration=
+(3+Math.random()*4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},7000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
